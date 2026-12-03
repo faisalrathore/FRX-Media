@@ -3,12 +3,294 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/hvac-ads-agency-india",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-india/",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-united-states",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-united-states/",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-uk",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-uk/",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-dubai",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hvac-ads-agency-dubai/",
+      "destination": "/hvac-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-india",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-india/",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-united-states",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-united-states/",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-uk",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-uk/",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-dubai",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/plumbing-ads-agency-dubai/",
+      "destination": "/plumbing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-india",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-india/",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-united-states",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-united-states/",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-uk",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-uk/",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-dubai",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/roofing-ads-agency-dubai/",
+      "destination": "/roofing-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-india",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-india/",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-united-states",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-united-states/",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-uk",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-uk/",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-dubai",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electrical-ads-agency-dubai/",
+      "destination": "/electrical-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-uk",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-uk/",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-united-states",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-united-states/",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-uae",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-uae/",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-australia",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-australia/",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-canada",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/saas-ads-agency-canada/",
+      "destination": "/saas-ads-agency/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-london",
+      "destination": "/meta-ads-agency-uk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-london/",
+      "destination": "/meta-ads-agency-uk/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-sydney",
+      "destination": "/meta-ads-agency-australia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-sydney/",
+      "destination": "/meta-ads-agency-australia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-melbourne",
+      "destination": "/meta-ads-agency-australia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-melbourne/",
+      "destination": "/meta-ads-agency-australia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-dubai",
+      "destination": "/meta-ads-agency-uae/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-dubai/",
+      "destination": "/meta-ads-agency-uae/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-toronto",
+      "destination": "/meta-ads-agency-canada/",
+      "statusCode": 301
+    },
+    {
+      "source": "/facebook-ads-agency-toronto/",
+      "destination": "/meta-ads-agency-canada/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "statusCode": 301
     }
   ]
 }
