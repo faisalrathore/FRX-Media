@@ -334,5 +334,56 @@ function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
   @keyframes waNudge{0%,88%,100%{transform:translateY(0) rotate(0)}91%{transform:translateY(-4px) rotate(-6deg)}94%{transform:translateY(0) rotate(5deg)}97%{transform:translateY(-2px) rotate(-3deg)}}
   @media (prefers-reduced-motion:reduce){a.wa-btn,a.wa-btn::before,a.wa-btn::after{animation:none}}
 </style>
+<style id="wa-popup-css">
+  .wa-pop{position:fixed;right:28px;bottom:100px;z-index:1000;width:300px;max-width:calc(100vw - 32px);background:#fff;color:#1a1410;
+    border-radius:16px;box-shadow:0 18px 50px rgba(26,20,16,.22),0 0 0 1px rgba(26,20,16,.06);padding:16px 18px 14px;font-family:Inter,system-ui,sans-serif;
+    opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.3,.4,1)}
+  .wa-pop.show{opacity:1;transform:none;pointer-events:auto}
+  .wa-pop::after{content:"";position:absolute;right:30px;bottom:-8px;width:16px;height:16px;background:#fff;transform:rotate(45deg);
+    box-shadow:3px 3px 6px rgba(26,20,16,.08)}
+  .wa-pop-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .wa-pop-av{position:relative;width:38px;height:38px;border-radius:50%;background:#1a1410;color:#fff;display:flex;align-items:center;justify-content:center;
+    font:800 14px/1 'Barlow Condensed',Inter,sans-serif;letter-spacing:.04em;flex-shrink:0}
+  .wa-pop-av::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#25d366;border:2px solid #fff}
+  .wa-pop-name{font-size:13px;font-weight:700;line-height:1.2}
+  .wa-pop-sub{font-size:11px;color:#5a4e44;line-height:1.3}
+  .wa-pop-msg{font-size:14px;line-height:1.5;margin:0 0 12px;color:#2c2420}
+  .wa-pop-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#25d366;color:#fff;text-decoration:none;font-weight:700;
+    font-size:13px;padding:11px 14px;border-radius:10px;transition:background .2s}
+  .wa-pop-cta:hover{background:#1fbe5a}
+  .wa-pop-cta svg{width:16px;height:16px;fill:#fff}
+  .wa-pop-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:none;background:transparent;color:#5a4e44;font-size:18px;line-height:1;cursor:pointer;border-radius:50%}
+  .wa-pop-x:hover{background:rgba(26,20,16,.06)}
+  .wa-pop-arrow{position:fixed;right:52px;bottom:78px;z-index:999;font-size:20px;color:#25d366;opacity:0;pointer-events:none;transition:opacity .3s;
+    text-shadow:0 0 10px rgba(37,211,102,.6)}
+  .wa-pop.show ~ .wa-pop-arrow{opacity:0}
+  @media(max-width:480px){.wa-pop{right:16px;bottom:88px}}
+  @media (prefers-reduced-motion:reduce){.wa-pop{transition:opacity .2s}}
+</style>
+<div class="wa-pop" id="waPop" role="dialog" aria-live="polite" aria-label="Chat with FRX Media on WhatsApp">
+  <button class="wa-pop-x" type="button" aria-label="Close">&times;</button>
+  <div class="wa-pop-head">
+    <div class="wa-pop-av">FRX</div>
+    <div><div class="wa-pop-name">FRX Media Team</div><div class="wa-pop-sub">Real people · usually reply in minutes</div></div>
+  </div>
+  <p class="wa-pop-msg">Hi there 👋 Got a question about your Meta or Google Ads? Chat with a real person on WhatsApp. No bots, no sales script.</p>
+  <a class="wa-pop-cta" id="waPopCta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.1c-.22.62-1.3 1.2-1.8 1.25-.46.05-1.04.07-1.68-.1-.39-.12-.88-.29-1.52-.56-2.68-1.16-4.43-3.86-4.56-4.04-.13-.18-1.09-1.45-1.09-2.77s.69-1.97.94-2.24c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.22.54.76 1.86.83 2 .07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.88.27.13.45.2.52.31.07.11.07.65-.15 1.27z"/></svg>Chat with us on WhatsApp</a>
+</div>
+<script id="wa-popup-js">
+(function(){
+  var pop=document.getElementById('waPop'), btn=document.querySelector('a.wa-btn'); if(!pop||!btn) return;
+  var cta=document.getElementById('waPopCta'); cta.href=btn.href;
+  var KEY='frx_wa_pop_closed', seen=false;
+  try{ seen=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  if(seen) return;
+  function hide(save){ pop.classList.remove('show'); if(save){ try{sessionStorage.setItem(KEY,'1');}catch(e){} } }
+  setTimeout(function(){ pop.classList.add('show'); }, 2000);
+  pop.querySelector('.wa-pop-x').addEventListener('click', function(){ hide(true); });
+  function track(src){ try{ if(window.fbq) fbq('trackCustom','WhatsAppClick',{source:src}); }catch(e){} }
+  cta.addEventListener('click', function(){ track('popup'); hide(true); });
+  btn.addEventListener('click', function(){ track('button'); hide(true); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') hide(true); });
+})();
+</script>
 </body>
 </html>
