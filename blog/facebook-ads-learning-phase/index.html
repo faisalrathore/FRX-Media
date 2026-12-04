@@ -336,5 +336,20 @@ function toggleFaq(el){ el.parentElement.classList.toggle('open'); }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 })();
 </script>
+<style id="wa-glow">
+  a.wa-btn{z-index:999;overflow:visible;background:linear-gradient(135deg,#2be574,#1fbe5a);
+    box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 28px rgba(37,211,102,.65),0 0 46px rgba(37,211,102,.45);
+    animation:waGlow 2.2s ease-in-out infinite, waNudge 6s ease-in-out 3s infinite}
+  a.wa-btn::before,a.wa-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(37,211,102,.75);
+    pointer-events:none;animation:waRing 2.2s cubic-bezier(.2,.6,.4,1) infinite}
+  a.wa-btn::after{animation-delay:1.1s}
+  a.wa-btn:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 0 0 2px #fff,0 10px 36px rgba(37,211,102,.8),0 0 60px rgba(37,211,102,.6);animation:none}
+  a.wa-btn:hover::before,a.wa-btn:hover::after{animation:none;opacity:0}
+  @keyframes waGlow{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 28px rgba(37,211,102,.55),0 0 36px rgba(37,211,102,.35)}
+    50%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 34px rgba(37,211,102,.85),0 0 64px rgba(37,211,102,.65)}}
+  @keyframes waRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+  @keyframes waNudge{0%,88%,100%{transform:translateY(0) rotate(0)}91%{transform:translateY(-4px) rotate(-6deg)}94%{transform:translateY(0) rotate(5deg)}97%{transform:translateY(-2px) rotate(-3deg)}}
+  @media (prefers-reduced-motion:reduce){a.wa-btn,a.wa-btn::before,a.wa-btn::after{animation:none}}
+</style>
 </body>
 </html>
